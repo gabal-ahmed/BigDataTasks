@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Books Library</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Books Library</h1>
+      <a href="/add" class="btn btn-primary">+ Add Book</a>
+    </div>
+
+    <% if (books.length === 0) { %>
+      <p class="empty">No books yet. Click "Add Book" to add one.</p>
+    <% } else { %>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Year</th>
+            <th>Price</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% books.forEach((book, i) => { %>
+            <tr>
+              <td><%= i + 1 %></td>
+              <td><%= book.title %></td>
+              <td><%= book.author %></td>
+              <td><%= book.year ?? '-' %></td>
+              <td><%= book.price != null ? '$' + book.price : '-' %></td>
+              <td class="actions">
+                <a href="/edit/<%= book._id %>" class="btn btn-edit">Edit</a>
+                <form action="/delete/<%= book._id %>?_method=DELETE" method="POST" onsubmit="return confirm('Delete this book?');">
+                  <button type="submit" class="btn btn-delete">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } %>
+  </div>
+</body>
+</html>

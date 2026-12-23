@@ -1,0 +1,22 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./src:/app/src:ro
+    environment:
+      # MongoDB Atlas connection string is read from the .env file.
+      # If MONGO_URL is not set, it falls back to the local mongo container.
+      MONGO_URL: ${MONGO_URL:-mongodb://mongo:27017/moviesDB}
+      SESSION_SECRET: ${SESSION_SECRET:-movies_app_super_secret_key}
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:8
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:

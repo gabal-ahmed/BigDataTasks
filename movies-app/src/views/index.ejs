@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movies</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="brand">🎬 Movies App</a>
+    <div class="nav-right">
+      <a href="/">Movies</a>
+      <a href="/stats">Stats</a>
+      <span class="user-name">👤 <%= user.name %> <% if (user.role === 'admin') { %><span class="badge">admin</span><% } %></span>
+      <form action="/logout" method="POST"><button type="submit" class="btn btn-logout">Logout</button></form>
+    </div>
+  </nav>
+  <div class="container">
+    <div class="header">
+      <h1>All Movies</h1>
+      <% if (user.role === 'admin') { %>
+        <a href="/add" class="btn btn-primary">+ Add Movie</a>
+      <% } %>
+    </div>
+
+    <% if (movies.length === 0) { %>
+      <p class="empty">No movies yet.</p>
+    <% } else { %>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Title</th>
+            <th>Genre</th>
+            <th>Year</th>
+            <th>Rating</th>
+            <% if (user.role === 'admin') { %><th>Actions</th><% } %>
+          </tr>
+        </thead>
+        <tbody>
+          <% movies.forEach((movie, i) => { %>
+            <tr>
+              <td><%= i + 1 %></td>
+              <td><%= movie.title %></td>
+              <td><span class="genre"><%= movie.genre %></span></td>
+              <td><%= movie.year ?? '-' %></td>
+              <td><%= movie.rating != null ? '⭐ ' + movie.rating + '/10' : '-' %></td>
+              <% if (user.role === 'admin') { %>
+                <td class="actions">
+                  <a href="/edit/<%= movie._id %>" class="btn btn-edit">Edit</a>
+                  <form action="/delete/<%= movie._id %>?_method=DELETE" method="POST" onsubmit="return confirm('Delete this movie?');">
+                    <button type="submit" class="btn btn-delete">Delete</button>
+                  </form>
+                </td>
+              <% } %>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } %>
+  </div>
+</body>
+</html>

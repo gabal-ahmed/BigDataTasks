@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Stats</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="brand">🎬 Movies App</a>
+    <div class="nav-right">
+      <a href="/">Movies</a>
+      <a href="/stats">Stats</a>
+      <span class="user-name">👤 <%= user.name %> <% if (user.role === 'admin') { %><span class="badge">admin</span><% } %></span>
+      <form action="/logout" method="POST"><button type="submit" class="btn btn-logout">Logout</button></form>
+    </div>
+  </nav>
+  <div class="container">
+    <h1>Movies per Genre</h1>
+    <% if (stats.length === 0) { %>
+      <p class="empty">No movies yet.</p>
+    <% } else { %>
+      <table>
+        <thead>
+          <tr>
+            <th>Genre</th>
+            <th>Number of Movies</th>
+            <th>Average Rating</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% stats.forEach(s => { %>
+            <tr>
+              <td><span class="genre"><%= s._id %></span></td>
+              <td><%= s.count %></td>
+              <td><%= s.avgRating != null ? s.avgRating.toFixed(1) : '-' %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } %>
+  </div>
+</body>
+</html>

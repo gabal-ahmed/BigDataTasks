@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Movie</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="/" class="brand">🎬 Movies App</a>
+    <div class="nav-right">
+      <a href="/">Movies</a>
+      <a href="/stats">Stats</a>
+      <span class="user-name">👤 <%= user.name %> <% if (user.role === 'admin') { %><span class="badge">admin</span><% } %></span>
+      <form action="/logout" method="POST"><button type="submit" class="btn btn-logout">Logout</button></form>
+    </div>
+  </nav>
+  <div class="container form-container">
+    <h1>Add Movie</h1>
+    <% if (error) { %><p class="error-msg"><%= error %></p><% } %>
+    <form action="/add" method="POST">
+      <label for="title">Title</label>
+      <input type="text" id="title" name="title" required>
+
+      <label for="genre">Genre</label>
+      <input type="text" id="genre" name="genre" required>
+
+      <label for="year">Year</label>
+      <input type="number" id="year" name="year">
+
+      <label for="rating">Rating (0 - 10)</label>
+      <input type="number" id="rating" name="rating" min="0" max="10" step="0.1">
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a href="/" class="btn">Cancel</a>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
